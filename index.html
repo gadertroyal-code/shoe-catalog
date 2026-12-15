@@ -19,49 +19,113 @@
     .price { font-weight: 800; font-size: 18px; color: #111; margin-bottom: 12px; }
     .btn { display: block; text-align: center; background: #25D366; color: #fff; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 14px; margin-top: auto; }
     .btn:hover { background: #1ebe5b; }
+    .loading { text-align: center; color: #666; padding: 40px; }
   </style>
 </head>
 <body>
   <h1>Waziri Shoe Store</h1>
   <p class="sub">Available shoes — tap to order via WhatsApp</p>
 
-  <div class="grid" id="shoeGrid"></div>
+  <div class="grid" id="shoeGrid"><div class="loading">Loading shoes...</div></div>
 
   <script>
-    const shoes = [
-      { name: "Air Force 1 Low", price: 65000, size: "39-44", condition: "New", color: "Black & White", image: "https://i.ibb.co/jvXJL8GD/IMG-20261029-WA0204-Copy.jpg" },
-      { name: "Lacoste QL", price: 55000, size: "39-45", condition: "New", color: "Brown", image: "https://i.ibb.co/5WBMW0BM/IMG-20261029-WA0134.jpg" },
-      { name: "Prada", price: 25000, size: "40-42", condition: "Used", color: "Black", image: "https://i.ibb.co/qLBMsd8z/IMG-20261026-WA0049-Copy.jpg" },
-      { name: "Samba", price: 37000, size: "39-44", condition: "New", color: "White", image: "https://i.ibb.co/QFfDmjLS/IMG-20261029-WA0170.jpg" }
-    ];
-
+    // Your published Google Sheet CSV link
+    const sheetCSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT_JOQ3BNZwPsN_XZVZndgbXp91VkjnZsKWhUrruaSmWJjetBaK3EuBW0SQrRFMqkygoyh8dngY5-Jl/pub?output=csv";
     const whatsappNumber = "255624827195";
 
     function formatPrice(price) {
-      return price.toLocaleString() + " TSh";
+      return Number(price).toLocaleString() + " TSh";
     }
 
-    const grid = document.getElementById("shoeGrid");
+    // Simple CSV parser (handles commas inside quotes)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (c === '"') {
+          if (inQuotes && text[i + 1] === '"') { cell += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (c === ',' && !inQuotes) {
+          row.push(cell.trim()); cell = '';
+        } else if ((c === '\n' || c === '\r') && !inQuotes) {
+          if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+          row = []; cell = '';
+          if (c === '\r' && text[i + 1] === '\n') i++;
+        } else {
+          cell += c;
+        }
+      }
+      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+      return rows;
+    }
 
-    shoes.forEach(shoe => {
-      const waText = encodeURIComponent(
-        `Hi! I want to order: ${shoe.name} (Size ${shoe.size}, ${shoe.color}) — ${formatPrice(shoe.price)}`
-      );
-      const waLink = `https://wa.me/${whatsappNumber}?text=${waText}`;
+    async function loadShoes() {
+      const grid = document.getElementById("shoeGrid");
+      try {
+        const res = await fetch(sheetCSV);
+        const text = await res.text();
+        const rows = parseCSV(text);
 
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="img-box">${shoe.image ? `<img src="${shoe.image}" alt="${shoe.name}">` : "👟"}</div>
-        <div class="card-body">
-          <div class="name">${shoe.name}</div>
-          <div class="meta">Size ${shoe.size} · ${shoe.condition} · ${shoe.color}</div>
-          <div class="price">${formatPrice(shoe.price)}</div>
-          <a class="btn" href="${waLink}" target="_blank">Order on WhatsApp</a>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
+        if (rows.length < 2) throw new Error("No data");
+
+        const headers = rows[0].map(h => h.toLowerCase().trim());
+        const idx = {
+          name: headers.indexOf("name"),
+          price: headers.indexOf("price"),
+          size: headers.indexOf("size"),
+          condition: headers.indexOf("condition"),
+          color: headers.indexOf("color"),
+          image: headers.indexOf("image"),
+          available: headers.indexOf("available")
+        };
+
+        const shoes = rows.slice(1)
+          .filter(r => r.length > 1 && r[idx.name])
+          .map(r => ({
+            name: r[idx.name] || "",
+            price: r[idx.price] || 0,
+            size: r[idx.size] || "",
+            condition: r[idx.condition] || "",
+            color: r[idx.color] || "",
+            image: r[idx.image] || "",
+            available: (r[idx.available] || "").toLowerCase().trim()
+          }))
+          .filter(s => s.available === "yes");
+
+        grid.innerHTML = "";
+
+        if (shoes.length === 0) {
+          grid.innerHTML = `<div class="loading">No available shoes right now.</div>`;
+          return;
+        }
+
+        shoes.forEach(shoe => {
+          const waText = encodeURIComponent(
+            `Hi! I want to order: ${shoe.name} (Size ${shoe.size}, ${shoe.color}) — ${formatPrice(shoe.price)}`
+          );
+          const waLink = `https://wa.me/${whatsappNumber}?text=${waText}`;
+
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="img-box">${shoe.image ? `<img src="${shoe.image}" alt="${shoe.name}">` : "👟"}</div>
+            <div class="card-body">
+              <div class="name">${shoe.name}</div>
+              <div class="meta">Size ${shoe.size} · ${shoe.condition} · ${shoe.color}</div>
+              <div class="price">${formatPrice(shoe.price)}</div>
+              <a class="btn" href="${waLink}" target="_blank">Order on WhatsApp</a>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        grid.innerHTML = `<div class="loading">Could not load shoes. Please refresh.</div>`;
+        console.error(err);
+      }
+    }
+
+    loadShoes();
   </script>
 </body>
 </html>
