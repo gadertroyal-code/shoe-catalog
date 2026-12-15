@@ -37,8 +37,8 @@
       overflow: hidden;
       box-shadow: 0 4px 16px rgba(0,0,0,0.5);
     }
-    .card.sold-out { opacity: 0.55; }
-    .card.sold-out .img-box img { filter: grayscale(100%); }
+    .card.sold-out { opacity: 0.72; }
+    .card.sold-out .img-box img { filter: grayscale(60%); }
     .img-box {
       width: 150px; min-width: 150px; height: 150px;
       background: #111;
@@ -53,11 +53,7 @@
     .name { font-weight: 700; font-size: 17px; margin-bottom: 4px; color: #ffffff; }
     .meta { font-size: 13px; color: #bbbbbb; margin-bottom: 8px; }
     .price { font-weight: 800; font-size: 18px; color: #ff4d4d; margin-bottom: 10px; }
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .btn {
       display: inline-block;
       text-align: center;
@@ -70,10 +66,11 @@
       font-size: 14px;
     }
     .btn:hover { background: #1ebe5b; }
-    .btn.sold {
-      background: #555; color: #ccc;
-      cursor: not-allowed; pointer-events: none;
+    .btn.preorder {
+      background: #ff8c00;
+      color: #111;
     }
+    .btn.preorder:hover { background: #e67e00; }
     .like-btn {
       background: #222;
       border: 1px solid #444;
@@ -87,14 +84,13 @@
     .like-btn.liked {
       background: #b30000;
       border-color: #ff3333;
-      color: #fff;
     }
     .loading { text-align: center; color: #cccccc; padding: 40px; }
   </style>
 </head>
 <body>
   <h1>Prime Walk & Style</h1>
-  <p class="sub">Available shoes — tap to order via WhatsApp</p>
+  <p class="sub">Available shoes — tap to order or pre-order via WhatsApp</p>
 
   <a class="loc-btn" href="https://maps.app.goo.gl/vds4mJPeai7CqtSK6" target="_blank">📍 Find Our Location</a>
 
@@ -130,12 +126,8 @@
       return rows;
     }
 
-    function getLikes(name) {
-      return Number(localStorage.getItem("like_" + name) || 0);
-    }
-    function setLikes(name, val) {
-      localStorage.setItem("like_" + name, val);
-    }
+    function getLikes(name) { return Number(localStorage.getItem("like_" + name) || 0); }
+    function setLikes(name, val) { localStorage.setItem("like_" + name, val); }
 
     async function loadShoes() {
       const list = document.getElementById("shoeList");
@@ -174,10 +166,11 @@
         shoes.forEach(shoe => {
           const isAvailable = shoe.available === "yes";
           const waText = encodeURIComponent(
-            `Hi! I want to order: ${shoe.name} (Size ${shoe.size}, ${shoe.color}) — ${formatPrice(shoe.price)}`
+            isAvailable
+              ? `Hi! I want to order: ${shoe.name} (Size ${shoe.size}, ${shoe.color}) — ${formatPrice(shoe.price)}`
+              : `Hi! I want to PRE-ORDER: ${shoe.name} (Size ${shoe.size}, ${shoe.color}) — ${formatPrice(shoe.price)}. Is it coming back?`
           );
           const waLink = `https://wa.me/${whatsappNumber}?text=${waText}`;
-
           const likes = getLikes(shoe.name);
 
           const card = document.createElement("div");
@@ -191,10 +184,9 @@
                 <div class="price">${formatPrice(shoe.price)}</div>
               </div>
               <div class="actions">
-                ${isAvailable
-                  ? `<a class="btn" href="${waLink}" target="_blank">Order on WhatsApp</a>`
-                  : `<span class="btn sold">Sold Out</span>`
-                }
+                <a class="btn ${isAvailable ? "" : "preorder"}" href="${waLink}" target="_blank">
+                  ${isAvailable ? "Order on WhatsApp" : "Pre-Order on WhatsApp"}
+                </a>
                 <button class="like-btn" data-name="${shoe.name}">❤️ ${likes}</button>
               </div>
             </div>
@@ -202,7 +194,6 @@
           list.appendChild(card);
         });
 
-        // Attach like handlers
         document.querySelectorAll(".like-btn").forEach(btn => {
           btn.addEventListener("click", () => {
             const name = btn.dataset.name;
