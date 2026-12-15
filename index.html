@@ -37,33 +37,27 @@
       overflow: hidden;
       box-shadow: 0 4px 16px rgba(0,0,0,0.5);
     }
-    .card.sold-out {
-      opacity: 0.55;
-    }
-    .card.sold-out .img-box img {
-      filter: grayscale(100%);
-    }
+    .card.sold-out { opacity: 0.55; }
+    .card.sold-out .img-box img { filter: grayscale(100%); }
     .img-box {
-      width: 150px;
-      min-width: 150px;
-      height: 150px;
+      width: 150px; min-width: 150px; height: 150px;
       background: #111;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 40px;
     }
     .img-box img { width: 100%; height: 100%; object-fit: cover; }
     .card-body {
-      padding: 14px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 14px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .name { font-weight: 700; font-size: 17px; margin-bottom: 4px; color: #ffffff; }
     .meta { font-size: 13px; color: #bbbbbb; margin-bottom: 8px; }
     .price { font-weight: 800; font-size: 18px; color: #ff4d4d; margin-bottom: 10px; }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
     .btn {
       display: inline-block;
       text-align: center;
@@ -74,14 +68,26 @@
       border-radius: 10px;
       font-weight: 600;
       font-size: 14px;
-      align-self: flex-start;
     }
     .btn:hover { background: #1ebe5b; }
     .btn.sold {
-      background: #555;
-      color: #ccc;
-      cursor: not-allowed;
-      pointer-events: none;
+      background: #555; color: #ccc;
+      cursor: not-allowed; pointer-events: none;
+    }
+    .like-btn {
+      background: #222;
+      border: 1px solid #444;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .like-btn.liked {
+      background: #b30000;
+      border-color: #ff3333;
+      color: #fff;
     }
     .loading { text-align: center; color: #cccccc; padding: 40px; }
   </style>
@@ -124,6 +130,13 @@
       return rows;
     }
 
+    function getLikes(name) {
+      return Number(localStorage.getItem("like_" + name) || 0);
+    }
+    function setLikes(name, val) {
+      localStorage.setItem("like_" + name, val);
+    }
+
     async function loadShoes() {
       const list = document.getElementById("shoeList");
       try {
@@ -158,17 +171,14 @@
 
         list.innerHTML = "";
 
-        if (shoes.length === 0) {
-          list.innerHTML = `<div class="loading">No shoes listed right now.</div>`;
-          return;
-        }
-
         shoes.forEach(shoe => {
           const isAvailable = shoe.available === "yes";
           const waText = encodeURIComponent(
             `Hi! I want to order: ${shoe.name} (Size ${shoe.size}, ${shoe.color}) — ${formatPrice(shoe.price)}`
           );
           const waLink = `https://wa.me/${whatsappNumber}?text=${waText}`;
+
+          const likes = getLikes(shoe.name);
 
           const card = document.createElement("div");
           card.className = "card" + (isAvailable ? "" : " sold-out");
@@ -180,14 +190,30 @@
                 <div class="meta">Size ${shoe.size} · ${shoe.condition} · ${shoe.color}</div>
                 <div class="price">${formatPrice(shoe.price)}</div>
               </div>
-              ${isAvailable
-                ? `<a class="btn" href="${waLink}" target="_blank">Order on WhatsApp</a>`
-                : `<span class="btn sold">Sold Out</span>`
-              }
+              <div class="actions">
+                ${isAvailable
+                  ? `<a class="btn" href="${waLink}" target="_blank">Order on WhatsApp</a>`
+                  : `<span class="btn sold">Sold Out</span>`
+                }
+                <button class="like-btn" data-name="${shoe.name}">❤️ ${likes}</button>
+              </div>
             </div>
           `;
           list.appendChild(card);
         });
+
+        // Attach like handlers
+        document.querySelectorAll(".like-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const name = btn.dataset.name;
+            let likes = getLikes(name);
+            likes++;
+            setLikes(name, likes);
+            btn.textContent = `❤️ ${likes}`;
+            btn.classList.add("liked");
+          });
+        });
+
       } catch (err) {
         list.innerHTML = `<div class="loading">Could not load shoes. Please refresh.</div>`;
         console.error(err);
