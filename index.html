@@ -66,10 +66,7 @@
       font-size: 14px;
     }
     .btn:hover { background: #1ebe5b; }
-    .btn.preorder {
-      background: #ff8c00;
-      color: #111;
-    }
+    .btn.preorder { background: #ff8c00; color: #111; }
     .btn.preorder:hover { background: #e67e00; }
     .like-btn {
       background: #222;
@@ -98,6 +95,7 @@
 
   <script>
     const sheetCSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT_JOQ3BNZwPsN_XZVZndgbXp91VkjnZsKWhUrruaSmWJjetBaK3EuBW0SQrRFMqkygoyh8dngY5-Jl/pub?output=csv";
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxdjjtLXS2o_gOv7lIjJGF_VFDja6hiD5YyMSpfs1z9DMKT_k1lVoafU3gGqx4HFCFl/exec";
     const whatsappNumber = "255624827195";
 
     function formatPrice(price) {
@@ -126,13 +124,18 @@
       return rows;
     }
 
-    function getLikes(name) { return Number(localStorage.getItem("like_" + name) || 0); }
-    function setLikes(name, val) { localStorage.setItem("like_" + name, val); }
+    // Track if THIS user liked a shoe (local browser memory)
+    function hasLiked(name) {
+      return localStorage.getItem("liked_" + name) === "true";
+    }
+    function setLiked(name, val) {
+      localStorage.setItem("liked_" + name, val ? "true" : "false");
+    }
 
     async function loadShoes() {
       const list = document.getElementById("shoeList");
       try {
-        const res = await fetch(sheetCSV);
+        const res = await fetch(sheetCSV + "&t=" + Date.now());
         const text = await res.text();
         const rows = parseCSV(text);
 
@@ -146,7 +149,8 @@
           condition: headers.indexOf("condition"),
           color: headers.indexOf("color"),
           image: headers.indexOf("image"),
-          available: headers.indexOf("available")
+          available: headers.indexOf("available"),
+          likes: headers.indexOf("likes")
         };
 
         const shoes = rows.slice(1)
@@ -158,7 +162,8 @@
             condition: r[idx.condition] || "",
             color: r[idx.color] || "",
             image: r[idx.image] || "",
-            available: (r[idx.available] || "").toLowerCase().trim()
+            available: (r[idx.available] || "").toLowerCase().trim(),
+            likes: Number(r[idx.likes]) || 0
           }));
 
         list.innerHTML = "";
@@ -171,7 +176,7 @@
               : `Hi! I want to PRE-ORDER: ${shoe.name} (Size ${shoe.size}, ${shoe.color}) — ${formatPrice(shoe.price)}. Is it coming back?`
           );
           const waLink = `https://wa.me/${whatsappNumber}?text=${waText}`;
-          const likes = getLikes(shoe.name);
+          const liked = hasLiked(shoe.name);
 
           const card = document.createElement("div");
           card.className = "card" + (isAvailable ? "" : " sold-out");
@@ -187,7 +192,7 @@
                 <a class="btn ${isAvailable ? "" : "preorder"}" href="${waLink}" target="_blank">
                   ${isAvailable ? "Order on WhatsApp" : "Pre-Order on WhatsApp"}
                 </a>
-                <button class="like-btn" data-name="${shoe.name}">❤️ ${likes}</button>
+                <button class="like-btn ${liked ? "liked" : ""}" data-name="${shoe.name}">❤️ ${shoe.likes}</button>
               </div>
             </div>
           `;
@@ -195,13 +200,30 @@
         });
 
         document.querySelectorAll(".like-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", async () => {
             const name = btn.dataset.name;
-            let likes = getLikes(name);
-            likes++;
-            setLikes(name, likes);
-            btn.textContent = `❤️ ${likes}`;
-            btn.classList.add("liked");
+            const alreadyLiked = hasLiked(name);
+            const action = alreadyLiked ? "unlike" : "like";
+
+            setLiked(name, !alreadyLiked);
+
+            btn.disabled = true;
+            try {
+              const resp = await fetch(scriptURL, {
+                method: "POST",
+                body: JSON.stringify({ name, action }),
+                headers: { "Content-Type": "text/plain;charset=utf-8" }
+              });
+              const data = await resp.json();
+              if (data.status === "ok") {
+                btn.textContent = `❤️ ${data.likes}`;
+                btn.classList.toggle("liked", !alreadyLiked);
+              }
+            } catch (e) {
+              console.error(e);
+            } finally {
+              btn.disabled = false;
+            }
           });
         });
 
