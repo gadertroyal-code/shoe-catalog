@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waziri Shoe Store</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f5f5f5; color: #111; padding: 20px; max-width: 900px; margin: auto; }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    p.sub { color: #666; margin-bottom: 24px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+    .img-box { height: 180px; background: #eaeaea; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .name { font-weight: 700; font-size: 17px; margin-bottom: 4px; }
+    .meta { font-size: 13px; color: #666; margin-bottom: 10px; }
+    .price { font-weight: 800; font-size: 18px; color: #111; margin-bottom: 12px; }
+    .btn { display: block; text-align: center; background: #25D366; color: #fff; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 14px; margin-top: auto; }
+    .btn:hover { background: #1ebe5b; }
+  </style>
+</head>
+<body>
+  <h1>Waziri Shoe Store</h1>
+  <p class="sub">Available shoes — tap to order via WhatsApp</p>
+
+  <div class="grid" id="shoeGrid"></div>
+
+  <script>
+    // ==== YOUR SHOES DATA (edit prices, names, add more here) ====
+    const shoes = [
+      { name: "Air Force 1 Low", price: 65000, size: "39-44", condition: "New", color: "Black & White", image: "" },
+      { name: "Lacoste QL", price: 55000, size: "39-45", condition: "New", color: "Brown", image: "" },
+      { name: "Prada", price: 25000, size: "40-42", condition: "Used", color: "Black", image: "" },
+      { name: "Samba", price: 37000, size: "39-44", condition: "New", color: "White", image: "" }
+    ];
+
+    // ==== YOUR WHATSAPP NUMBER (with country code, no + or spaces) ====
+    const whatsappNumber = "255624827195";
+
+    function formatPrice(price) {
+      return price.toLocaleString() + " TSh";
+    }
+
+    const grid = document.getElementById("shoeGrid");
+
+    shoes.forEach(shoe => {
+      const waText = encodeURIComponent(
+        `Hi! I want to order: ${shoe.name} (Size ${shoe.size}, ${shoe.color}) — ${formatPrice(shoe.price)}`
+      );
+      const waLink = `https://wa.me/${whatsappNumber}?text=${waText}`;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="img-box">${shoe.image ? `<img src="${shoe.image}" alt="${shoe.name}">` : "👟"}</div>
+        <div class="card-body">
+          <div class="name">${shoe.name}</div>
+          <div class="meta">Size ${shoe.size} · ${shoe.condition} · ${shoe.color}</div>
+          <div class="price">${formatPrice(shoe.price)}</div>
+          <a class="btn" href="${waLink}" target="_blank">Order on WhatsApp</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
