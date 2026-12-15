@@ -11,7 +11,7 @@
     p.sub { color: #666; margin-bottom: 24px; font-size: 14px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
     .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
-    .img-box { height: 180px; background: #eaeaea; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .img-box { height: 200px; background: #eaeaea; display: flex; align-items: center; justify-content: center; font-size: 48px; }
     .img-box img { width: 100%; height: 100%; object-fit: cover; }
     .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
     .name { font-weight: 700; font-size: 17px; margin-bottom: 4px; }
@@ -28,15 +28,13 @@
   <div class="grid" id="shoeGrid"></div>
 
   <script>
-    // ==== YOUR SHOES DATA (edit prices, names, add more here) ====
     const shoes = [
-      { name: "Air Force 1 Low", price: 65000, size: "39-44", condition: "New", color: "Black & White", image: "" },
-      { name: "Lacoste QL", price: 55000, size: "39-45", condition: "New", color: "Brown", image: "" },
-      { name: "Prada", price: 25000, size: "40-42", condition: "Used", color: "Black", image: "" },
-      { name: "Samba", price: 37000, size: "39-44", condition: "New", color: "White", image: "" }
+      { name: "Air Force 1 Low", price: 65000, size: "39-44", condition: "New", color: "Black & White", image: "https://i.ibb.co/jvXJL8GD/IMG-20261029-WA0204-Copy.jpg" },
+      { name: "Lacoste QL", price: 55000, size: "39-45", condition: "New", color: "Brown", image: "https://i.ibb.co/5WBMW0BM/IMG-20261029-WA0134.jpg" },
+      { name: "Prada", price: 25000, size: "40-42", condition: "Used", color: "Black", image: "https://i.ibb.co/qLBMsd8z/IMG-20261026-WA0049-Copy.jpg" },
+      { name: "Samba", price: 37000, size: "39-44", condition: "New", color: "White", image: "https://i.ibb.co/QFfDmjLS/IMG-20261029-WA0170.jpg" }
     ];
 
-    // ==== YOUR WHATSAPP NUMBER (with country code, no + or spaces) ====
     const whatsappNumber = "255624827195";
 
     function formatPrice(price) {
