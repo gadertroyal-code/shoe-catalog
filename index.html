@@ -6,85 +6,172 @@
   <title>Prime Walk & Style</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      background: linear-gradient(180deg, #000000 0%, #1a0000 50%, #990000 100%);
-      min-height: 100vh;
-      color: #ffffff;
-      padding: 20px;
-      max-width: 700px;
-      margin: auto;
-    }
-    h1 { font-size: 28px; margin-bottom: 4px; color: #ffffff; }
-    p.sub { color: #cccccc; margin-bottom: 16px; font-size: 14px; }
-    .loc-btn {
-      display: inline-block;
-      background: #b30000;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 22px;
-      border: 1px solid #ff3333;
-    }
-    .list { display: flex; flex-direction: column; gap: 18px; }
-    .card {
+    body { background: #ffffff; color: #111111; padding-bottom: 40px; }
+
+    /* TOP HEADER */
+    .top-bar {
+      background: #111;
+      color: #fff;
+      padding: 14px 20px;
       display: flex;
-      background: rgba(20, 20, 20, 0.88);
-      border: 1px solid #330000;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; }
+    .brand span { color: #ff3333; }
+    .search-box {
+      flex: 1;
+      max-width: 300px;
+      margin: 0 15px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: none;
+      background: #f0f0f0;
+      font-size: 14px;
+      color: #111;
+    }
+
+    /* MAIN CONTAINER */
+    .container { max-width: 1000px; margin: auto; padding: 0 16px; }
+
+    /* HERO BANNER */
+    .hero {
+      background: #111;
+      color: #fff;
+      border-radius: 16px;
+      margin: 20px 0;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-text h2 { font-size: 28px; font-weight: 900; line-height: 1.1; margin-bottom: 10px; }
+    .hero-text h2 span { color: #d4ff00; }
+    .hero-text p { color: #ccc; font-size: 14px; margin-bottom: 16px; }
+    .hero-btn {
+      display: inline-block;
+      background: #d4ff00;
+      color: #111;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .hero-img {
+      width: 180px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #222;
+    }
+
+    /* CATEGORY + LOCATION BAR */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 12px;
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #ddd;
+      background: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active { background: #111; color: #fff; border-color: #111; }
+    .loc-btn {
+      background: #ffebee;
+      color: #b30000;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid #ffcdd2;
+    }
+
+    /* PRODUCT GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .card {
+      background: #fff;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      border: 1px solid #eee;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease;
     }
-    .card.sold-out { opacity: 0.72; }
-    .card.sold-out .img-box img { filter: grayscale(60%); }
+    .card:hover { transform: translateY(-3px); }
+    .card.sold-out { opacity: 0.65; }
+    .card.sold-out .img-box img { filter: grayscale(80%); }
     .img-box {
-      width: 150px; min-width: 150px; height: 150px;
-      background: #111;
+      height: 180px;
+      background: #f6f6f6;
       display: flex; align-items: center; justify-content: center;
       font-size: 40px;
     }
     .img-box img { width: 100%; height: 100%; object-fit: cover; }
-    .card-body {
-      padding: 14px; flex: 1;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .name { font-weight: 700; font-size: 17px; margin-bottom: 4px; color: #ffffff; }
-    .meta { font-size: 13px; color: #bbbbbb; margin-bottom: 8px; }
-    .price { font-weight: 800; font-size: 18px; color: #ff4d4d; margin-bottom: 10px; }
-    .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+    .name { font-weight: 800; font-size: 15px; margin-bottom: 4px; color: #111; }
+    .meta { font-size: 12px; color: #777; margin-bottom: 8px; }
+    .price { font-weight: 900; font-size: 16px; color: #b30000; margin-bottom: 10px; }
+    .actions { display: flex; align-items: center; gap: 6px; margin-top: auto; }
     .btn {
-      display: inline-block;
+      flex: 1;
       text-align: center;
-      background: #25D366;
-      color: #ffffff;
+      background: #111;
+      color: #fff;
       text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
       border: none;
       cursor: pointer;
     }
-    .btn:hover { background: #1ebe5b; }
+    .btn:hover { background: #333; }
     .btn.preorder { background: #ff8c00; color: #111; }
     .like-btn {
-      background: #222;
-      border: 1px solid #444;
-      color: #fff;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      color: #111;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .like-btn.liked { background: #b30000; border-color: #ff3333; }
-    .loading { text-align: center; color: #cccccc; padding: 40px; }
+    .like-btn.liked { background: #ffe5e5; border-color: #ff9999; color: #b30000; }
+    .loading { text-align: center; color: #777; padding: 40px; }
 
+    /* DETAIL PAGE */
     #detailPage {
       display: none;
-      background: rgba(10, 10, 10, 0.97);
+      background: #fff;
       position: fixed;
       inset: 0;
       z-index: 100;
@@ -93,36 +180,41 @@
     }
     .detail-box { max-width: 600px; margin: auto; }
     .back-btn {
-      background: #b30000;
+      background: #111;
       color: #fff;
       border: none;
       padding: 8px 14px;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 16px;
       cursor: pointer;
     }
     .detail-img {
       width: 100%;
-      max-height: 320px;
+      max-height: 350px;
       object-fit: cover;
       border-radius: 14px;
       cursor: zoom-in;
-      border: 1px solid #440000;
+      background: #f6f6f6;
+      border: 1px solid #eee;
     }
-    .detail-name { font-size: 24px; font-weight: 800; margin: 14px 0 6px; }
-    .detail-price { font-size: 22px; font-weight: 800; color: #ff4d4d; margin-bottom: 12px; }
-    .detail-info { color: #cccccc; font-size: 15px; margin-bottom: 16px; line-height: 1.5; }
-    label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 14px; }
+    .detail-name { font-size: 24px; font-weight: 900; margin: 14px 0 6px; }
+    .detail-price { font-size: 22px; font-weight: 900; color: #b30000; margin-bottom: 12px; }
+    .detail-info { color: #444; font-size: 15px; margin-bottom: 16px; line-height: 1.6; background: #f9f9f9; padding: 12px; border-radius: 10px; }
+    label { display: block; margin: 12px 0 6px; font-weight: 700; font-size: 14px; }
     select {
       width: 100%;
       padding: 10px;
       border-radius: 10px;
-      border: 1px solid #555;
-      background: #1a1a1a;
-      color: #fff;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #111;
       font-size: 15px;
     }
+    #dWaBtn { margin-top: 16px; padding: 14px; font-size: 16px; background: #25D366; }
+    #dWaBtn.preorder { background: #ff8c00; color: #111; }
+
+    /* ZOOM OVERLAY */
     .zoom-overlay {
       display: none;
       position: fixed;
@@ -133,21 +225,51 @@
       justify-content: center;
       padding: 10px;
     }
-    .zoom-overlay img {
-      max-width: 100%;
-      max-height: 95vh;
-      border-radius: 10px;
+    .zoom-overlay img { max-width: 100%; max-height: 95vh; border-radius: 10px; }
+
+    @media (max-width: 600px) {
+      .hero { flex-direction: column; text-align: center; }
+      .hero-img { width: 100%; height: 160px; }
+      .brand { font-size: 17px; }
     }
   </style>
 </head>
 <body>
-  <h1>Prime Walk & Style</h1>
-  <p class="sub">Tap any shoe to see full details, size & color</p>
 
-  <a class="loc-btn" href="https://maps.app.goo.gl/vds4mJPeai7CqtSK6" target="_blank">📍 Find Our Location</a>
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="brand">PRIME WALK <span>&</span> STYLE</div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search shoes..." oninput="filterShoes()" />
+    </div>
+  </div>
 
-  <div class="list" id="shoeList"><div class="loading">Loading shoes...</div></div>
+  <div class="container">
+    <!-- HERO BANNER -->
+    <div class="hero">
+      <div class="hero-text">
+        <h2>STEP UP YOUR <span>STYLE</span></h2>
+        <p>100% Original Kicks · Fast WhatsApp Order · Dar es Salaam</p>
+        <a href="#shoeGrid" class="hero-btn">SHOP NOW</a>
+      </div>
+      <img id="heroImg" class="hero-img" alt="Featured Shoe" />
+    </div>
 
+    <!-- FILTER + LOCATION -->
+    <div class="filter-bar">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab active" onclick="setCategory('all', this)">All</button>
+        <button class="tab" onclick="setCategory('new', this)">New</button>
+        <button class="tab" onclick="setCategory('used', this)">Used</button>
+      </div>
+      <a class="loc-btn" href="https://maps.app.goo.gl/vds4mJPeai7CqtSK6" target="_blank">📍 Find Our Location</a>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="grid" id="shoeList"><div class="loading">Loading shoes...</div></div>
+  </div>
+
+  <!-- DETAIL PAGE -->
   <div id="detailPage">
     <div class="detail-box">
       <button class="back-btn" onclick="closeDetail()">← Back to Store</button>
@@ -162,11 +284,11 @@
       <label for="colorSelect">Select Color:</label>
       <select id="colorSelect"></select>
 
-      <br><br>
       <a id="dWaBtn" class="btn" target="_blank" style="display:block; text-align:center;">Order on WhatsApp</a>
     </div>
   </div>
 
+  <!-- ZOOM OVERLAY -->
   <div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
     <img id="zoomImg" alt="zoomed shoe" />
   </div>
@@ -177,10 +299,9 @@
     const whatsappNumber = "255624827195";
 
     let allShoes = [];
+    let currentCategory = "all";
 
-    function formatPrice(price) {
-      return Number(price).toLocaleString() + " TSh";
-    }
+    function formatPrice(price) { return Number(price).toLocaleString() + " TSh"; }
 
     function parseCSV(text) {
       const rows = [];
@@ -196,9 +317,7 @@
           if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
           row = []; cell = '';
           if (c === '\r' && text[i + 1] === '\n') i++;
-        } else {
-          cell += c;
-        }
+        } else { cell += c; }
       }
       if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
       return rows;
@@ -210,8 +329,7 @@
     function getSizes(sizeStr) {
       const parts = String(sizeStr).replace(/\s/g, "").split("-");
       if (parts.length === 2) {
-        const start = parseInt(parts[0], 10);
-        const end = parseInt(parts[1], 10);
+        const start = parseInt(parts[0], 10), end = parseInt(parts[1], 10);
         if (!isNaN(start) && !isNaN(end) && start <= end) {
           const arr = [];
           for (let s = start; s <= end; s++) arr.push(String(s));
@@ -219,6 +337,81 @@
         }
       }
       return [sizeStr];
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      filterShoes();
+    }
+
+    function filterShoes() {
+      const query = (document.getElementById("searchInput").value || "").toLowerCase();
+      let filtered = allShoes.filter(s => {
+        const matchCat = currentCategory === "all" || s.condition.toLowerCase() === currentCategory;
+        const matchSearch = s.name.toLowerCase().includes(query) || s.color.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+      renderShoes(filtered);
+    }
+
+    function renderShoes(shoes) {
+      const list = document.getElementById("shoeList");
+      list.innerHTML = "";
+      if (shoes.length === 0) {
+        list.innerHTML = `<div class="loading" style="grid-column:1/-1;">No shoes found.</div>`;
+        return;
+      }
+
+      shoes.forEach(shoe => {
+        const index = allShoes.indexOf(shoe);
+        const isAvailable = shoe.available === "yes";
+        const liked = hasLiked(shoe.name);
+
+        const card = document.createElement("div");
+        card.className = "card" + (isAvailable ? "" : " sold-out");
+        card.innerHTML = `
+          <div class="img-box" onclick="openDetail(${index})">${shoe.image ? `<img src="${shoe.image}" alt="${shoe.name}">` : "👟"}</div>
+          <div class="card-body">
+            <div onclick="openDetail(${index})" style="cursor:pointer;">
+              <div class="name">${shoe.name}</div>
+              <div class="meta">Size ${shoe.size} · ${shoe.condition} · ${shoe.color}</div>
+              <div class="price">${formatPrice(shoe.price)}</div>
+            </div>
+            <div class="actions">
+              <button class="btn" onclick="openDetail(${index})">${isAvailable ? "Order" : "Pre-Order"}</button>
+              <button class="like-btn ${liked ? "liked" : ""}" data-name="${shoe.name}">❤️ ${shoe.likes}</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      document.querySelectorAll(".like-btn").forEach(btn => {
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          const name = btn.dataset.name;
+          const alreadyLiked = hasLiked(name);
+          const action = alreadyLiked ? "unlike" : "like";
+          setLiked(name, !alreadyLiked);
+
+          btn.disabled = true;
+          try {
+            const resp = await fetch(scriptURL, {
+              method: "POST",
+              body: JSON.stringify({ name, action }),
+              headers: { "Content-Type": "text/plain;charset=utf-8" }
+            });
+            const data = await resp.json();
+            if (data.status === "ok") {
+              btn.textContent = `❤️ ${data.likes}`;
+              btn.classList.toggle("liked", !alreadyLiked);
+            }
+          } catch (err) { console.error(err); }
+          finally { btn.disabled = false; }
+        });
+      });
     }
 
     function openDetail(index) {
@@ -270,9 +463,7 @@
       window.scrollTo(0, 0);
     }
 
-    function closeDetail() {
-      document.getElementById("detailPage").style.display = "none";
-    }
+    function closeDetail() { document.getElementById("detailPage").style.display = "none"; }
 
     function openZoom() {
       const img = document.getElementById("dImg").src;
@@ -280,9 +471,7 @@
       document.getElementById("zoomImg").src = img;
       document.getElementById("zoomOverlay").style.display = "flex";
     }
-    function closeZoom() {
-      document.getElementById("zoomOverlay").style.display = "none";
-    }
+    function closeZoom() { document.getElementById("zoomOverlay").style.display = "none"; }
 
     async function loadShoes() {
       const list = document.getElementById("shoeList");
@@ -316,58 +505,13 @@
             likes: Number(r[idx.likes]) || 0
           }));
 
-        list.innerHTML = "";
+        // Set hero image to first shoe with photo
+        const firstWithImg = allShoes.find(s => s.image);
+        if (firstWithImg) document.getElementById("heroImg").src = firstWithImg.image;
 
-        allShoes.forEach((shoe, i) => {
-          const isAvailable = shoe.available === "yes";
-          const liked = hasLiked(shoe.name);
-
-          const card = document.createElement("div");
-          card.className = "card" + (isAvailable ? "" : " sold-out");
-          card.innerHTML = `
-            <div class="img-box">${shoe.image ? `<img src="${shoe.image}" alt="${shoe.name}">` : "👟"}</div>
-            <div class="card-body">
-              <div>
-                <div class="name">${shoe.name}</div>
-                <div class="meta">Size ${shoe.size} · ${shoe.condition} · ${shoe.color}</div>
-                <div class="price">${formatPrice(shoe.price)}</div>
-              </div>
-              <div class="actions">
-                <button class="btn" onclick="openDetail(${i})">View & Order</button>
-                <button class="like-btn ${liked ? "liked" : ""}" data-name="${shoe.name}">❤️ ${shoe.likes}</button>
-              </div>
-            </div>
-          `;
-          list.appendChild(card);
-        });
-
-        document.querySelectorAll(".like-btn").forEach(btn => {
-          btn.addEventListener("click", async (e) => {
-            e.stopPropagation();
-            const name = btn.dataset.name;
-            const alreadyLiked = hasLiked(name);
-            const action = alreadyLiked ? "unlike" : "like";
-            setLiked(name, !alreadyLiked);
-
-            btn.disabled = true;
-            try {
-              const resp = await fetch(scriptURL, {
-                method: "POST",
-                body: JSON.stringify({ name, action }),
-                headers: { "Content-Type": "text/plain;charset=utf-8" }
-              });
-              const data = await resp.json();
-              if (data.status === "ok") {
-                btn.textContent = `❤️ ${data.likes}`;
-                btn.classList.toggle("liked", !alreadyLiked);
-              }
-            } catch (err) { console.error(err); }
-            finally { btn.disabled = false; }
-          });
-        });
-
+        renderShoes(allShoes);
       } catch (err) {
-        list.innerHTML = `<div class="loading">Could not load shoes. Please refresh.</div>`;
+        list.innerHTML = `<div class="loading" style="grid-column:1/-1;">Could not load shoes. Please refresh.</div>`;
       }
     }
 
