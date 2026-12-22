@@ -126,7 +126,7 @@
   </div>
 
   <script>
-    const scriptURL = "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://script.google.com/macros/s/AKfycbxdjjtLXS2o_gOv7lIjJGF_VFDja6hiD5YyMSpfs1z9DMKT_k1lVoafU3gGqx4HFCFl/exec");
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxdjjtLXS2o_gOv7lIjJGF_VFDja6hiD5YyMSpfs1z9DMKT_k1lVoafU3gGqx4HFCFl/exec";
     const whatsappNumber = "255624827195";
 
     let allShoes = [], currentCategory = "all", currentShoeIndex = 0, currentQty = 1;
@@ -251,31 +251,35 @@
     function openZoom() { const s = document.getElementById("dImg").src; if (!s) return; document.getElementById("zoomImg").src = s; document.getElementById("zoomOverlay").style.display = "flex"; }
     function closeZoom() { document.getElementById("zoomOverlay").style.display = "none"; }
 
-    async function loadShoes() {
+    function loadShoes() {
       const list = document.getElementById("shoeList");
-      try {
-        const res = await fetch(scriptURL);
-        const rows = await res.json();
-        if (!rows || rows.length < 2) throw new Error("No data");
-        const h = rows[0].map(x => String(x).toLowerCase().trim());
-        const idx = { name: h.indexOf("name"), price: h.indexOf("price"), size: h.indexOf("size"), condition: h.indexOf("condition"), color: h.indexOf("color"), image: h.indexOf("image"), available: h.indexOf("available"), likes: h.indexOf("likes") };
-        allShoes = rows.slice(1).filter(r => r[idx.name]).map(r => ({
-          name: String(r[idx.name] || ""),
-          price: r[idx.price] || 0,
-          size: String(r[idx.size] || ""),
-          condition: String(r[idx.condition] || ""),
-          color: String(r[idx.color] || ""),
-          image: String(r[idx.image] || ""),
-          available: String(r[idx.available] || "").toLowerCase().trim(),
-          likes: Number(r[idx.likes]) || 0
-        }));
-        const firstImg = allShoes.find(s => s.image);
-        if (firstImg) document.getElementById("heroImg").src = firstImg.image;
-        renderShoes(allShoes);
-        updateCartBadges();
-      } catch (err) {
-        list.innerHTML = `<div class="loading" style="grid-column:1/-1;">Could not load shoes. Please refresh.</div>`;
-      }
+      const cb = "pwsCallback_" + Date.now();
+      window[cb] = function(rows) {
+        try {
+          if (!rows || rows.length < 2) throw new Error("No data");
+          const h = rows[0].map(x => String(x).toLowerCase().trim());
+          const idx = { name: h.indexOf("name"), price: h.indexOf("price"), size: h.indexOf("size"), condition: h.indexOf("condition"), color: h.indexOf("color"), image: h.indexOf("image"), available: h.indexOf("available"), likes: h.indexOf("likes") };
+          allShoes = rows.slice(1).filter(r => r[idx.name]).map(r => ({
+            name: String(r[idx.name] || ""),
+            price: r[idx.price] || 0,
+            size: String(r[idx.size] || ""),
+            condition: String(r[idx.condition] || ""),
+            color: String(r[idx.color] || ""),
+            image: String(r[idx.image] || ""),
+            available: String(r[idx.available] || "").toLowerCase().trim(),
+            likes: Number(r[idx.likes]) || 0
+          }));
+          const firstImg = allShoes.find(s => s.image);
+          if (firstImg) document.getElementById("heroImg").src = firstImg.image;
+          renderShoes(allShoes);
+          updateCartBadges();
+        } catch (err) {
+          list.innerHTML = `<div class="loading" style="grid-column:1/-1;">Could not load shoes.</div>`;
+        }
+      };
+      const s = document.createElement("script");
+      s.src = scriptURL + "?callback=" + cb;
+      document.body.appendChild(s);
     }
     loadShoes();
   </script>
