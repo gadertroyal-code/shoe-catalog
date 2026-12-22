@@ -7,8 +7,6 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #ffffff; color: #111111; padding-bottom: 90px; }
-
-    /* TOP BAR */
     .top-bar {
       background: #111; color: #fff; padding: 14px 20px;
       display: flex; align-items: center; justify-content: space-between;
@@ -26,10 +24,7 @@
       border-radius: 20px; font-weight: 800; font-size: 13px; cursor: pointer;
       white-space: nowrap;
     }
-
     .container { max-width: 1000px; margin: auto; padding: 0 16px; }
-
-    /* HERO BANNER */
     .hero {
       background: #111; color: #fff; border-radius: 16px; margin: 20px 0;
       padding: 28px 24px; display: flex; align-items: center;
@@ -43,8 +38,6 @@
       text-decoration: none; padding: 10px 18px; border-radius: 8px; font-size: 14px;
     }
     .hero-img { width: 180px; height: 130px; object-fit: cover; border-radius: 12px; background: #222; }
-
-    /* FILTER BAR */
     .filter-bar {
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 10px; margin: 18px 0;
@@ -61,8 +54,6 @@
       padding: 7px 12px; border-radius: 20px; font-size: 13px;
       font-weight: 700; border: 1px solid #ffcdd2;
     }
-
-    /* PRODUCT GRID */
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 16px; margin-top: 10px;
@@ -99,8 +90,6 @@
     }
     .like-btn.liked { background: #ffe5e5; border-color: #ff9999; color: #b30000; }
     .loading { text-align: center; color: #777; padding: 40px; }
-
-    /* DETAIL PAGE */
     #detailPage, #cartPage {
       display: none; background: #fff; position: fixed; inset: 0;
       z-index: 100; overflow-y: auto; padding: 20px;
@@ -125,23 +114,18 @@
       width: 100%; padding: 10px; border-radius: 10px;
       border: 1px solid #ccc; background: #fff; color: #111; font-size: 15px;
     }
-
-    /* QUANTITY SELECTOR */
     .qty-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
     .qty-btn {
       width: 38px; height: 38px; border-radius: 8px; border: 1px solid #ccc;
       background: #f5f5f5; font-size: 20px; font-weight: 800; cursor: pointer;
     }
     .qty-val { font-size: 18px; font-weight: 800; min-width: 28px; text-align: center; }
-
     .add-cart-btn {
       display: block; width: 100%; text-align: center; background: #b30000;
       color: #fff; text-decoration: none; padding: 14px; border-radius: 10px;
       font-weight: 800; font-size: 16px; border: none; cursor: pointer; margin-top: 16px;
     }
     .add-cart-btn:hover { background: #990000; }
-
-    /* FLOATING CART BAR */
     .floating-cart {
       position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
       background: #111; color: #fff; padding: 12px 22px; border-radius: 30px;
@@ -153,14 +137,9 @@
       background: #d4ff00; color: #111; padding: 2px 8px;
       border-radius: 12px; font-size: 13px; font-weight: 900;
     }
-
-    /* CART PAGE */
     .cart-item {
       display: flex; gap: 12px; background: #f9f9f9; border: 1px solid #eee;
       border-radius: 12px; padding: 12px; margin-bottom: 12px; align-items: center;
-    }
-    .cart-item img {
-      width: 75px; height: 75px; object-fit: cover; border-radius: 8px; background: #fff;
     }
     .cart-item-info { flex: 1; }
     .cart-item-name { font-weight: 800; font-size: 15px; }
@@ -174,14 +153,11 @@
       display: flex; justify-content: space-between; font-size: 20px; font-weight: 900;
       padding: 16px 0; border-top: 2px solid #111; margin-top: 16px;
     }
-
-    /* ZOOM OVERLAY */
     .zoom-overlay {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95);
       z-index: 200; align-items: center; justify-content: center; padding: 10px;
     }
     .zoom-overlay img { max-width: 100%; max-height: 95vh; border-radius: 10px; }
-
     @media (max-width: 600px) {
       .hero { flex-direction: column; text-align: center; }
       .hero-img { width: 100%; height: 160px; }
@@ -192,7 +168,6 @@
 </head>
 <body>
 
-  <!-- TOP BAR -->
   <div class="top-bar">
     <div class="brand" onclick="goHome()">PRIME WALK <span>&</span> STYLE</div>
     <div class="search-box">
@@ -202,7 +177,6 @@
   </div>
 
   <div class="container">
-    <!-- HERO BANNER -->
     <div class="hero">
       <div class="hero-text">
         <h2>STEP UP YOUR <span>STYLE</span></h2>
@@ -212,7 +186,6 @@
       <img id="heroImg" class="hero-img" alt="Featured Shoe" />
     </div>
 
-    <!-- FILTER + LOCATION -->
     <div class="filter-bar">
       <div class="tabs" id="categoryTabs">
         <button class="tab active" onclick="setCategory('all', this)">All</button>
@@ -222,16 +195,13 @@
       <a class="loc-btn" href="https://maps.app.goo.gl/vds4mJPeai7CqtSK6" target="_blank">📍 Find Our Location</a>
     </div>
 
-    <!-- PRODUCT GRID -->
     <div class="grid" id="shoeList"><div class="loading" style="grid-column:1/-1;">Loading shoes...</div></div>
   </div>
 
-  <!-- FLOATING CART BAR -->
   <div class="floating-cart" id="floatingCart" onclick="openCart()" style="display:none;">
     🛒 View Cart <span class="badge" id="floatCartCount">0</span> · <span id="floatCartTotal">0 TSh</span>
   </div>
 
-  <!-- DETAIL PAGE -->
   <div id="detailPage">
     <div class="detail-box">
       <button class="back-btn" onclick="closeDetail()">← Back to Store</button>
@@ -239,25 +209,20 @@
       <div id="dName" class="detail-name"></div>
       <div id="dPrice" class="detail-price"></div>
       <div id="dInfo" class="detail-info"></div>
-
       <label for="sizeSelect">Select Size:</label>
       <select id="sizeSelect"></select>
-
       <label for="colorSelect">Select Color:</label>
       <select id="colorSelect"></select>
-
       <label>Quantity:</label>
       <div class="qty-row">
         <button class="qty-btn" onclick="changeQty(-1)">−</button>
         <span class="qty-val" id="qtyVal">1</span>
         <button class="qty-btn" onclick="changeQty(1)">+</button>
       </div>
-
       <button id="addCartBtn" class="add-cart-btn" onclick="addCurrentToCart()">Add to Cart 🛒</button>
     </div>
   </div>
 
-  <!-- CART PAGE -->
   <div id="cartPage">
     <div class="detail-box">
       <button class="back-btn" onclick="closeCart()">← Continue Shopping</button>
@@ -274,13 +239,11 @@
     </div>
   </div>
 
-  <!-- ZOOM OVERLAY -->
   <div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
     <img id="zoomImg" alt="zoomed shoe" />
   </div>
 
   <script>
-    const sheetCSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT_JOQ3BNZwPsN_XZVZndgbXp91VkjnZsKWhUrruaSmWJjetBaK3EuBW0SQrRFMqkygoyh8dngY5-Jl/pub?output=csv";
     const scriptURL = "https://script.google.com/macros/s/AKfycbxdjjtLXS2o_gOv7lIjJGF_VFDja6hiD5YyMSpfs1z9DMKT_k1lVoafU3gGqx4HFCFl/exec";
     const whatsappNumber = "255624827195";
 
@@ -304,26 +267,6 @@
       document.getElementById("floatCartCount").textContent = count;
       document.getElementById("floatCartTotal").textContent = formatPrice(total);
       document.getElementById("floatingCart").style.display = count > 0 ? "flex" : "none";
-    }
-
-    function parseCSV(text) {
-      const rows = [];
-      let row = [], cell = '', inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i];
-        if (c === '"') {
-          if (inQuotes && text[i + 1] === '"') { cell += '"'; i++; }
-          else inQuotes = !inQuotes;
-        } else if (c === ',' && !inQuotes) {
-          row.push(cell.trim()); cell = '';
-        } else if ((c === '\n' || c === '\r') && !inQuotes) {
-          if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
-          row = []; cell = '';
-          if (c === '\r' && text[i + 1] === '\n') i++;
-        } else { cell += c; }
-      }
-      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
-      return rows;
     }
 
     function hasLiked(name) { return localStorage.getItem("liked_" + name) === "true"; }
@@ -469,7 +412,6 @@
       const color = document.getElementById("colorSelect").value;
       const isAvailable = shoe.available === "yes";
 
-      // Check if same shoe+size+color already in cart
       const existing = cart.find(i => i.name === shoe.name && i.size === size && i.color === color);
       if (existing) {
         existing.qty += currentQty;
@@ -494,4 +436,39 @@
       document.getElementById("cartPage").style.display = "block";
       window.scrollTo(0, 0);
     }
-    function closeCart() { document.getElementById("cartPage
+    function closeCart() { document.getElementById("cartPage").style.display = "none"; }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      box.innerHTML = "";
+
+      if (cart.length === 0) {
+        box.innerHTML = `<p style="color:#777; text-align:center; padding:30px 0;">Your bag is empty.</p>`;
+        document.getElementById("cartTotalPrice").textContent = "0 TSh";
+        document.getElementById("cartWaBtn").style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, i) => {
+        total += item.price * item.qty;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.preorder ? "🔶 [PRE-ORDER] " : ""}${item.name}</div>
+            <div class="cart-item-meta">Size ${item.size} · ${item.color} · Qty: ${item.qty}</div>
+            <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${i})">Remove</button>
+        `;
+        box.appendChild(div);
+      });
+
+      document.getElementById("cartTotalPrice").textContent = formatPrice(total);
+      const waBtn = document.getElementById("cartWaBtn");
+      waBtn.style.display = "block";
+
+      let msg = "Hi Prime Walk & Style! I want to order:\n";
+      cart.forEach(item => {
+        msg += `• ${item.qty}x ${item.name} (Size ${item.size}, ${item.color}) — ${formatPrice(item.price * item.qt
