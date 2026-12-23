@@ -7,68 +7,169 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #ffffff; color: #111111; padding-bottom: 90px; }
-    .top-bar { background: #111; color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; gap: 8px; }
-    .brand { font-size: 19px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+
+    .top-bar {
+      background: #111; color: #fff; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50; gap: 8px;
+    }
+    .brand { font-size: 17px; font-weight: 900; cursor: pointer; white-space: nowrap; }
     .brand span { color: #ff3333; }
-    .search-box { flex: 1; max-width: 280px; margin: 0 8px; }
-    .search-box input { width: 100%; padding: 8px 14px; border-radius: 20px; border: none; background: #f0f0f0; font-size: 14px; color: #111; cursor: pointer; }
-    .cart-top-btn { background: #d4ff00; color: #111; border: none; padding: 8px 12px; border-radius: 20px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .search-fake {
+      flex: 1; max-width: 300px; background: #f0f0f0; color: #666;
+      padding: 8px 14px; border-radius: 20px; font-size: 14px;
+      cursor: pointer; white-space: nowrap; overflow: hidden;
+    }
+    .cart-top-btn {
+      background: #d4ff00; color: #111; border: none; padding: 8px 12px;
+      border-radius: 20px; font-weight: 800; font-size: 13px; cursor: pointer;
+      white-space: nowrap;
+    }
+
     .container { max-width: 1000px; margin: auto; padding: 0 16px; }
-    .hero { background: #111; color: #fff; border-radius: 16px; margin: 20px 0; padding: 28px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .hero-text h2 { font-size: 28px; font-weight: 900; margin-bottom: 10px; }
+
+    .hero {
+      background: #111; color: #fff; border-radius: 16px; margin: 20px 0;
+      padding: 24px 20px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .hero-text h2 { font-size: 26px; font-weight: 900; margin-bottom: 8px; }
     .hero-text h2 span { color: #d4ff00; }
-    .hero-text p { color: #ccc; font-size: 14px; margin-bottom: 16px; }
-    .hero-btn { display: inline-block; background: #d4ff00; color: #111; font-weight: 800; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; }
-    .hero-img { width: 180px; height: 130px; object-fit: cover; border-radius: 12px; background: #222; }
-    .filter-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 18px 0; border-bottom: 1px solid #eee; padding-bottom: 12px; }
+    .hero-text p { color: #ccc; font-size: 13px; margin-bottom: 14px; }
+    .hero-btn {
+      display: inline-block; background: #d4ff00; color: #111; font-weight: 800;
+      text-decoration: none; padding: 10px 18px; border-radius: 8px; font-size: 14px;
+    }
+    .hero-img { width: 170px; height: 120px; object-fit: cover; border-radius: 12px; background: #fff; }
+
+    .filter-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin: 16px 0;
+      border-bottom: 1px solid #eee; padding-bottom: 12px;
+    }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab { padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd; background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .tab {
+      padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd;
+      background: #fff; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
     .tab.active { background: #111; color: #fff; border-color: #111; }
-    .loc-btn { background: #ffebee; color: #b30000; text-decoration: none; padding: 7px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; border: 1px solid #ffcdd2; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-top: 10px; }
-    .card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #eee; display: flex; flex-direction: column; }
+    .loc-btn {
+      background: #ffebee; color: #b30000; text-decoration: none;
+      padding: 7px 12px; border-radius: 20px; font-size: 13px;
+      font-weight: 700; border: 1px solid #ffcdd2;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px; margin-top: 10px;
+    }
+    .card {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      border: 1px solid #eee; display: flex; flex-direction: column;
+    }
     .card.sold-out { opacity: 0.65; }
-    .img-box { height: 180px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; }
+    .img-box {
+      height: 180px; background: #fff; display: flex;
+      align-items: center; justify-content: center; font-size: 40px; cursor: pointer;
+    }
     .img-box img { width: 100%; height: 100%; object-fit: cover; }
     .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
     .name { font-weight: 800; font-size: 15px; margin-bottom: 4px; }
+    .brand-tag {
+      display: inline-block; background: #eee; color: #333; font-size: 11px;
+      font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px;
+    }
     .meta { font-size: 12px; color: #777; margin-bottom: 8px; }
     .price { font-weight: 900; font-size: 16px; color: #b30000; margin-bottom: 10px; }
     .actions { display: flex; align-items: center; gap: 6px; margin-top: auto; }
-    .btn { flex: 1; text-align: center; background: #111; color: #fff; text-decoration: none; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 13px; border: none; cursor: pointer; }
-    .like-btn { background: #f5f5f5; border: 1px solid #ddd; color: #111; padding: 7px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn {
+      flex: 1; text-align: center; background: #111; color: #fff;
+      padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 13px;
+      border: none; cursor: pointer; text-decoration: none;
+    }
+    .like-btn {
+      background: #f5f5f5; border: 1px solid #ddd; color: #111;
+      padding: 7px 10px; border-radius: 8px; font-size: 13px;
+      font-weight: 700; cursor: pointer;
+    }
     .loading { text-align: center; color: #777; padding: 40px; }
-    #detailPage, #cartPage, #searchPage { display: none; background: #fff; position: fixed; inset: 0; z-index: 100; overflow-y: auto; padding: 20px; }
+
+    #searchPage {
+      display: none; background: #fff; position: fixed; inset: 0;
+      z-index: 120; overflow-y: auto; padding: 16px;
+    }
+    .search-header { display: flex; gap: 8px; margin-bottom: 14px; }
+    .search-header input {
+      flex: 1; padding: 12px 16px; border-radius: 12px;
+      border: 1px solid #ccc; font-size: 16px; background: #f9f9f9;
+    }
+    .search-header button {
+      padding: 0 16px; border-radius: 12px; border: none;
+      background: #111; color: #fff; font-weight: 800; cursor: pointer; font-size: 16px;
+    }
+    .back-search {
+      background: #f0f0f0; color: #111; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 700; margin-bottom: 12px; cursor: pointer;
+    }
+    .search-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    #detailPage, #cartPage {
+      display: none; background: #fff; position: fixed; inset: 0;
+      z-index: 130; overflow-y: auto; padding: 20px;
+    }
     .detail-box { max-width: 600px; margin: auto; }
-    .back-btn { background: #111; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; margin-bottom: 16px; cursor: pointer; }
-    .detail-img { width: 100%; max-height: 350px; object-fit: cover; border-radius: 14px; cursor: zoom-in; }
+    .back-btn {
+      background: #111; color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 700; margin-bottom: 16px; cursor: pointer;
+    }
+    .detail-img {
+      width: 100%; max-height: 350px; object-fit: cover;
+      border-radius: 14px; cursor: zoom-in; background: #fff;
+    }
     .detail-name { font-size: 24px; font-weight: 900; margin: 14px 0 6px; }
     .detail-price { font-size: 22px; font-weight: 900; color: #b30000; margin-bottom: 12px; }
-    .detail-info { color: #444; font-size: 15px; margin-bottom: 16px; background: #f9f9f9; padding: 12px; border-radius: 10px; }
+    .detail-info {
+      color: #444; font-size: 15px; margin-bottom: 16px;
+      background: #f9f9f9; padding: 12px; border-radius: 10px;
+    }
     label { display: block; margin: 12px 0 6px; font-weight: 700; font-size: 14px; }
     select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ccc; font-size: 15px; }
     .qty-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
-    .qty-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid #ccc; background: #f5f5f5; font-size: 20px; font-weight: 800; cursor: pointer; }
-    .add-cart-btn { display: block; width: 100%; background: #b30000; color: #fff; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 16px; border: none; cursor: pointer; margin-top: 16px; }
-    .floating-cart { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 12px 22px; border-radius: 30px; display: flex; gap: 14px; cursor: pointer; z-index: 60; font-weight: 800; border: 2px solid #d4ff00; }
-    .cart-item { display: flex; gap: 12px; background: #f9f9f9; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-    .remove-btn { background: #ffe5e5; color: #b30000; border: 1px solid #ffcccc; padding: 6px 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .zoom-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 200; align-items: center; justify-content: center; }
+    .qty-btn {
+      width: 38px; height: 38px; border-radius: 8px; border: 1px solid #ccc;
+      background: #f5f5f5; font-size: 20px; font-weight: 800; cursor: pointer;
+    }
+    .add-cart-btn {
+      display: block; width: 100%; background: #b30000; color: #fff;
+      padding: 14px; border-radius: 10px; font-weight: 800; font-size: 16px;
+      border: none; cursor: pointer; margin-top: 16px;
+    }
+    .floating-cart {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #111; color: #fff; padding: 12px 22px; border-radius: 30px;
+      display: flex; gap: 14px; cursor: pointer; z-index: 60;
+      font-weight: 800; border: 2px solid #d4ff00; white-space: nowrap;
+    }
+    .cart-item {
+      display: flex; gap: 12px; background: #f9f9f9;
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
+    }
+    .remove-btn {
+      background: #ffe5e5; color: #b30000; border: 1px solid #ffcccc;
+      padding: 6px 10px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .zoom-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+      z-index: 200; align-items: center; justify-content: center;
+    }
     .zoom-overlay img { max-width: 100%; max-height: 95vh; }
-
-    /* SEARCH PAGE STYLES */
-    .search-header { display: flex; gap: 10px; margin-bottom: 16px; }
-    .search-header input { flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid #ccc; font-size: 16px; }
-    .search-header button { background: #111; color: #fff; border: none; padding: 0 18px; border-radius: 12px; font-weight: 800; font-size: 16px; cursor: pointer; }
-    .search-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
   </style>
 </head>
 <body>
+
   <div class="top-bar">
     <div class="brand" onclick="goHome()">PRIME WALK <span>&</span> STYLE</div>
-    <div class="search-box">
-      <input type="text" id="homeSearchInput" placeholder="Search shoes..." readonly onclick="openSearchPage()" />
-    </div>
+    <div class="search-fake" onclick="openSearch()">Search shoes...</div>
     <button class="cart-top-btn" onclick="openCart()">🛒 <span id="topCartCount">0</span></button>
   </div>
 
@@ -79,11 +180,11 @@
         <p>100% Original Kicks · Fast WhatsApp Order · Dar es Salaam</p>
         <a href="#shoeGrid" class="hero-btn">SHOP NOW</a>
       </div>
-      <img id="heroImg" class="hero-img" alt="Featured Shoe" />
+      <img id="heroImg" class="hero-img" src="https://i.ibb.co/21Chf1B4/Screenshot-20261223-190056.png" alt="Featured Shoe" />
     </div>
 
     <div class="filter-bar">
-      <div class="tabs" id="categoryTabs">
+      <div class="tabs" id="homeCategoryTabs">
         <button class="tab active" onclick="setCategory('all', this)">All</button>
         <button class="tab" onclick="setCategory('new', this)">New</button>
         <button class="tab" onclick="setCategory('used', this)">Used</button>
@@ -91,9 +192,7 @@
       <a class="loc-btn" href="https://maps.app.goo.gl/vds4mJPeai7CqtSK6" target="_blank">📍 Find Our Location</a>
     </div>
 
-    <div class="filter-bar" id="brandBar" style="display:none;">
-      <div class="tabs" id="brandTabs"></div>
-    </div>
+    <div class="tabs" id="brandTabs" style="margin-bottom:14px;"></div>
 
     <div class="grid" id="shoeList"><div class="loading" style="grid-column:1/-1;">Loading shoes...</div></div>
   </div>
@@ -102,23 +201,28 @@
     🛒 View Cart <span id="floatCartCount">0</span> · <span id="floatCartTotal">0 TSh</span>
   </div>
 
-  <!-- SEARCH PAGE -->
   <div id="searchPage">
-    <div class="detail-box">
-      <button class="back-btn" onclick="closeSearchPage()">← Back to Store</button>
-      <h2 style="margin-bottom:12px;">Search Shoes 🔍</h2>
-      <div class="search-header">
-        <input type="text" id="searchInput" placeholder="Type shoe name, color, size, brand..." oninput="liveSearch()" onkeydown="if(event.key==='Enter') confirmSearch()" />
-        <button onclick="confirmSearch()">🔍</button>
-      </div>
-      <div class="search-filters" id="searchBrandFilters"></div>
-      <div class="grid" id="searchResults"></div>
+    <button class="back-search" onclick="closeSearch()">← Back to Home</button>
+    <div class="search-header">
+      <input type="text" id="searchInput" placeholder="Search brand, name, color, size..." oninput="filterSearch()" onkeydown="if(event.key==='Enter'){filterSearch();}" />
+      <button onclick="filterSearch()">🔍</button>
     </div>
+
+    <div class="search-filters">
+      <div class="tabs" id="searchCategoryTabs">
+        <button class="tab active" onclick="setSearchCategory('all', this)">All</button>
+        <button class="tab" onclick="setSearchCategory('new', this)">New</button>
+        <button class="tab" onclick="setSearchCategory('used', this)">Used</button>
+      </div>
+      <div class="tabs" id="searchBrandTabs"></div>
+    </div>
+
+    <div class="grid" id="searchResults"></div>
   </div>
 
   <div id="detailPage">
     <div class="detail-box">
-      <button class="back-btn" onclick="closeDetail()">← Back to Store</button>
+      <button class="back-btn" onclick="closeDetail()">← Back</button>
       <img id="dImg" class="detail-img" onclick="openZoom()" />
       <div id="dName" class="detail-name"></div>
       <div id="dPrice" class="detail-price"></div>
@@ -158,6 +262,7 @@
     let allShoes = [];
     let currentCategory = "all";
     let currentBrand = "all";
+    let searchCategory = "all";
     let searchBrand = "all";
     let currentShoeIndex = 0;
     let currentQty = 1;
@@ -173,53 +278,124 @@
       document.getElementById("floatCartTotal").textContent = formatPrice(total);
       document.getElementById("floatingCart").style.display = count > 0 ? "flex" : "none";
     }
+
     function hasLiked(n) { return localStorage.getItem("liked_" + n) === "true"; }
     function setLiked(n, v) { localStorage.setItem("liked_" + n, v ? "true" : "false"); }
+
     function getSizes(str) {
       const p = String(str).replace(/\s/g, "").split("-");
       if (p.length === 2) {
         const a = parseInt(p[0]), b = parseInt(p[1]), arr = [];
-        for (let s = a; s <= b; s++) arr.push(String(s));
-        return arr;
+        if (!isNaN(a) && !isNaN(b) && a <= b) {
+          for (let s = a; s <= b; s++) arr.push(String(s));
+          return arr;
+        }
       }
       return [str];
     }
-    function setCategory(c, btn) {
-      currentCategory = c;
-      document.querySelectorAll("#categoryTabs .tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      filterAndRenderHome();
-    }
-    function setBrand(b, btn) {
-      currentBrand = b;
-      document.querySelectorAll("#brandTabs .tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      filterAndRenderHome();
+
+    function buildBrandTabs(containerId, activeBrand, onClickFn) {
+      const box = document.getElementById(containerId);
+      const brands = [...new Set(allShoes.map(s => s.brand).filter(Boolean))];
+      box.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.className = "tab" + (activeBrand === "all" ? " active" : "");
+      allBtn.textContent = "All Brands";
+      allBtn.onclick = () => onClickFn("all", allBtn);
+      box.appendChild(allBtn);
+
+      brands.forEach(b => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (activeBrand === b ? " active" : "");
+        btn.textContent = b;
+        btn.onclick = () => onClickFn(b, btn);
+        box.appendChild(btn);
+      });
     }
 
-    function filterAndRenderHome() {
-      const list = allShoes.filter(s => {
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll("#homeCategoryTabs .tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderHome();
+    }
+    function setHomeBrand(brand, btn) {
+      currentBrand = brand;
+      buildBrandTabs("brandTabs", currentBrand, setHomeBrand);
+      renderHome();
+    }
+
+    function setSearchCategory(cat, btn) {
+      searchCategory = cat;
+      document.querySelectorAll("#searchCategoryTabs .tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      filterSearch();
+    }
+    function setSearchBrand(brand) {
+      searchBrand = brand;
+      buildBrandTabs("searchBrandTabs", searchBrand, setSearchBrand);
+      filterSearch();
+    }
+
+    function renderHome() {
+      const filtered = allShoes.filter(s => {
         const matchCat = currentCategory === "all" || s.condition.toLowerCase() === currentCategory;
         const matchBrand = currentBrand === "all" || (s.brand || "").toLowerCase() === currentBrand.toLowerCase();
         return matchCat && matchBrand;
       });
-      renderShoes(list, "shoeList");
+      renderShoes(filtered, "shoeList");
+    }
+
+    function openSearch() {
+      document.getElementById("searchPage").style.display = "block";
+      document.body.style.overflow = "hidden";
+      document.getElementById("searchInput").value = "";
+      searchCategory = "all";
+      searchBrand = "all";
+      buildBrandTabs("searchBrandTabs", searchBrand, setSearchBrand);
+      document.querySelectorAll("#searchCategoryTabs .tab").forEach((t, i) => t.classList.toggle("active", i === 0));
+      filterSearch();
+      setTimeout(() => document.getElementById("searchInput").focus(), 100);
+    }
+    function closeSearch() {
+      document.getElementById("searchPage").style.display = "none";
+      document.body.style.overflow = "";
+    }
+
+    function filterSearch() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase();
+      const results = allShoes.filter(s => {
+        const matchCat = searchCategory === "all" || s.condition.toLowerCase() === searchCategory;
+        const matchBrand = searchBrand === "all" || (s.brand || "").toLowerCase() === searchBrand.toLowerCase();
+        const matchText = s.name.toLowerCase().includes(q)
+          || s.color.toLowerCase().includes(q)
+          || s.size.toLowerCase().includes(q)
+          || (s.brand || "").toLowerCase().includes(q)
+          || s.condition.toLowerCase().includes(q);
+        return matchCat && matchBrand && matchText;
+      });
+      renderShoes(results, "searchResults");
     }
 
     function renderShoes(shoes, containerId) {
       const list = document.getElementById(containerId);
       list.innerHTML = "";
-      if (!shoes.length) { list.innerHTML = `<div class="loading" style="grid-column:1/-1;">No shoes found.</div>`; return; }
+      if (!shoes.length) {
+        list.innerHTML = `<div class="loading" style="grid-column:1/-1;">No shoes found.</div>`;
+        return;
+      }
       shoes.forEach(shoe => {
-        const i = allShoes.indexOf(shoe), avail = shoe.available === "yes";
+        const i = allShoes.indexOf(shoe);
+        const avail = shoe.available === "yes";
         const card = document.createElement("div");
         card.className = "card" + (avail ? "" : " sold-out");
         card.innerHTML = `
-          <div class="img-box" onclick="openDetail(${i})">${shoe.image ? `<img src="${shoe.image}">` : "👟"}</div>
+          <div class="img-box" onclick="openDetail(${i})">${shoe.image ? `<img src="${shoe.image}" alt="${shoe.name}">` : "👟"}</div>
           <div class="card-body">
             <div onclick="openDetail(${i})" style="cursor:pointer;">
+              ${shoe.brand ? `<span class="brand-tag">${shoe.brand}</span>` : ""}
               <div class="name">${shoe.name}</div>
-              <div class="meta">${shoe.brand ? shoe.brand + " · " : ""}Size ${shoe.size} · ${shoe.condition} · ${shoe.color}</div>
+              <div class="meta">Size ${shoe.size} · ${shoe.condition} · ${shoe.color}</div>
               <div class="price">${formatPrice(shoe.price)}</div>
             </div>
             <div class="actions">
@@ -229,169 +405,56 @@
           </div>`;
         list.appendChild(card);
       });
-      attachLikeHandlers(list);
-    }
 
-    function attachLikeHandlers(container) {
-      container.querySelectorAll(".like-btn").forEach(btn => {
+      list.querySelectorAll(".like-btn").forEach(btn => {
         btn.onclick = async (e) => {
           e.stopPropagation();
           const name = btn.dataset.name, liked = hasLiked(name), action = liked ? "unlike" : "like";
           setLiked(name, !liked);
           btn.disabled = true;
           try {
-            const r = await fetch(scriptURL, { method: "POST", body: JSON.stringify({ name, action }), headers: { "Content-Type": "text/plain;charset=utf-8" } });
+            const r = await fetch(scriptURL, {
+              method: "POST",
+              body: JSON.stringify({ name, action }),
+              headers: { "Content-Type": "text/plain;charset=utf-8" }
+            });
             const d = await r.json();
-            if (d.status === "ok") { btn.textContent = `❤️ ${d.likes}`; btn.classList.toggle("liked", !liked); }
+            if (d.status === "ok") {
+              btn.textContent = `❤️ ${d.likes}`;
+              btn.classList.toggle("liked", !liked);
+            }
           } catch (err) {}
           btn.disabled = false;
         };
       });
     }
 
-    // SEARCH PAGE
-    function openSearchPage() {
-      document.getElementById("searchInput").value = "";
-      searchBrand = "all";
-      renderSearchBrandFilters();
-      liveSearch();
-      document.getElementById("searchPage").style.display = "block";
-      window.scrollTo(0, 0);
-      setTimeout(() => document.getElementById("searchInput").focus(), 100);
-    }
-    function closeSearchPage() { document.getElementById("searchPage").style.display = "none"; }
-
-    function renderSearchBrandFilters() {
-      const box = document.getElementById("searchBrandFilters");
-      box.innerHTML = "";
-      const brands = [...new Set(allShoes.map(s => (s.brand || "").trim()).filter(Boolean))];
-      if (!brands.length) return;
-      const makeBtn = (label, val) => {
-        const b = document.createElement("button");
-        b.className = "tab" + (searchBrand === val ? " active" : "");
-        b.textContent = label;
-        b.onclick = () => { searchBrand = val; renderSearchBrandFilters(); liveSearch(); };
-        return b;
-      };
-      box.appendChild(makeBtn("All Brands", "all"));
-      brands.forEach(br => box.appendChild(makeBtn(br, br)));
-    }
-
-    function liveSearch() {
-      const q = (document.getElementById("searchInput").value || "").toLowerCase();
-      const results = allShoes.filter(s => {
-        const matchBrand = searchBrand === "all" || (s.brand || "").toLowerCase() === searchBrand.toLowerCase();
-        const text = `${s.name} ${s.color} ${s.size} ${s.condition} ${s.brand || ""}`.toLowerCase();
-        return matchBrand && text.includes(q);
-      });
-      renderShoes(results, "searchResults");
-    }
-
-    function confirmSearch() {
-      // Enter / 🔍 button: just re-run search; stays on search page with results
-      liveSearch();
-    }
-
     function openDetail(i) {
       currentShoeIndex = i; currentQty = 1;
       document.getElementById("qtyVal").textContent = 1;
-      const shoe = allShoes[i], avail = shoe.available === "yes";
+      const shoe = allShoes[i];
+      const avail = shoe.available === "yes";
       document.getElementById("dImg").src = shoe.image || "";
       document.getElementById("dName").textContent = shoe.name;
       document.getElementById("dPrice").textContent = formatPrice(shoe.price);
-      document.getElementById("dInfo").innerHTML = `<strong>Brand:</strong> ${shoe.brand || "-"}<br><strong>Condition:</strong> ${shoe.condition}<br><strong>Color:</strong> ${shoe.color}<br><strong>Available sizes:</strong> ${shoe.size}`;
+      document.getElementById("dInfo").innerHTML = `
+        ${shoe.brand ? `<strong>Brand:</strong> ${shoe.brand}<br>` : ""}
+        <strong>Condition:</strong> ${shoe.condition}<br>
+        <strong>Color:</strong> ${shoe.color}<br>
+        <strong>Available sizes:</strong> ${shoe.size}
+      `;
       const sizeSel = document.getElementById("sizeSelect"); sizeSel.innerHTML = "";
-      getSizes(shoe.size).forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = "Size " + s; sizeSel.appendChild(o); });
-      const colorSel = document.getElementById("colorSelect"); colorSel.innerHTML = "";
-      shoe.color.split("&").forEach(c => { if (c.trim()) { const o = document.createElement("option"); o.value = c.trim(); o.textContent = c.trim(); colorSel.appendChild(o); } });
-      document.getElementById("addCartBtn").textContent = avail ? "Add to Cart 🛒" : "Add Pre-Order to Cart 🛒";
-      document.getElementById("detailPage").style.display = "block";
-      window.scrollTo(0, 0);
-    }
-    function changeQty(d) { currentQty = Math.max(1, currentQty + d); document.getElementById("qtyVal").textContent = currentQty; }
-    function addCurrentToCart() {
-      const shoe = allShoes[currentShoeIndex];
-      const size = document.getElementById("sizeSelect").value, color = document.getElementById("colorSelect").value;
-      const existing = cart.find(i => i.name === shoe.name && i.size === size && i.color === color);
-      if (existing) existing.qty += currentQty;
-      else cart.push({ name: shoe.name, price: Number(shoe.price), size, color, qty: currentQty, preorder: shoe.available !== "yes" });
-      saveCart(); closeDetail(); openCart();
-    }
-    function openCart() { renderCart(); document.getElementById("cartPage").style.display = "block"; window.scrollTo(0, 0); }
-    function closeCart() { document.getElementById("cartPage").style.display = "none"; }
-    function renderCart() {
-      const box = document.getElementById("cartItems"); box.innerHTML = "";
-      if (!cart.length) { box.innerHTML = `<p style="color:#777;text-align:center;">Your bag is empty.</p>`; document.getElementById("cartTotalPrice").textContent = "0 TSh"; document.getElementById("cartWaBtn").style.display = "none"; return; }
-      let total = 0;
-      cart.forEach((item, i) => {
-        total += item.price * item.qty;
-        const div = document.createElement("div"); div.className = "cart-item";
-        div.innerHTML = `<div style="flex:1"><strong>${item.preorder ? "🔶 [PRE-ORDER] " : ""}${item.name}</strong><br><small>Size ${item.size} · ${item.color} · Qty: ${item.qty}</small><br><span style="color:#b30000;font-weight:800;">${formatPrice(item.price * item.qty)}</span></div><button class="remove-btn" onclick="removeFromCart(${i})">Remove</button>`;
-        box.appendChild(div);
+      getSizes(shoe.size).forEach(s => {
+        const o = document.createElement("option");
+        o.value = s; o.textContent = "Size " + s;
+        sizeSel.appendChild(o);
       });
-      document.getElementById("cartTotalPrice").textContent = formatPrice(total);
-      const waBtn = document.getElementById("cartWaBtn"); waBtn.style.display = "block";
-      let msg = "Hi Prime Walk & Style! I want to order:\n";
-      cart.forEach(i => msg += `• ${i.qty}x ${i.name} (Size ${i.size}, ${i.color}) — ${formatPrice(i.price * i.qty)}${i.preorder ? " [PRE-ORDER]" : ""}\n`);
-      msg += `\nTotal: ${formatPrice(total)}`;
-      waBtn.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
-    }
-    function removeFromCart(i) { cart.splice(i, 1); saveCart(); renderCart(); }
-    function goHome() { closeDetail(); closeCart(); closeSearchPage(); window.scrollTo(0, 0); }
-    function closeDetail() { document.getElementById("detailPage").style.display = "none"; }
-    function openZoom() { const s = document.getElementById("dImg").src; if (!s) return; document.getElementById("zoomImg").src = s; document.getElementById("zoomOverlay").style.display = "flex"; }
-    function closeZoom() { document.getElementById("zoomOverlay").style.display = "none"; }
-
-    function loadShoes() {
-      const list = document.getElementById("shoeList");
-      const cb = "pwsCallback_" + Date.now();
-      window[cb] = function(rows) {
-        try {
-          if (!rows || rows.length < 2) throw new Error("No data");
-          const h = rows[0].map(x => String(x).toLowerCase().trim());
-          const idx = { name: h.indexOf("name"), price: h.indexOf("price"), size: h.indexOf("size"), condition: h.indexOf("condition"), color: h.indexOf("color"), image: h.indexOf("image"), available: h.indexOf("available"), likes: h.indexOf("likes"), brand: h.indexOf("brand") };
-          allShoes = rows.slice(1).filter(r => r[idx.name]).map(r => ({
-            name: String(r[idx.name] || ""),
-            price: r[idx.price] || 0,
-            size: String(r[idx.size] || ""),
-            condition: String(r[idx.condition] || ""),
-            color: String(r[idx.color] || ""),
-            image: String(r[idx.image] || ""),
-            available: String(r[idx.available] || "").toLowerCase().trim(),
-            likes: Number(r[idx.likes]) || 0,
-            brand: String(r[idx.brand] || "").trim()
-          }));
-          const firstImg = allShoes.find(s => s.image);
-          if (firstImg) document.getElementById("heroImg").src = firstImg.image;
-
-          // Build brand filter tabs on home
-          const brands = [...new Set(allShoes.map(s => s.brand).filter(Boolean))];
-          if (brands.length) {
-            document.getElementById("brandBar").style.display = "flex";
-            const btns = document.getElementById("brandTabs");
-            btns.innerHTML = "";
-            const mk = (label, val) => {
-              const b = document.createElement("button");
-              b.className = "tab" + (val === "all" ? " active" : "");
-              b.textContent = label;
-              b.onclick = () => setBrand(val, b);
-              return b;
-            };
-            btns.appendChild(mk("All Brands", "all"));
-            brands.forEach(br => btns.appendChild(mk(br, br)));
-          }
-
-          filterAndRenderHome();
-          updateCartBadges();
-        } catch (err) {
-          list.innerHTML = `<div class="loading" style="grid-column:1/-1;">Could not load shoes.</div>`;
+      const colorSel = document.getElementById("colorSelect"); colorSel.innerHTML = "";
+      shoe.color.split("&").forEach(c => {
+        if (c.trim()) {
+          const o = document.createElement("option");
+          o.value = c.trim(); o.textContent = c.trim();
+          colorSel.appendChild(o);
         }
-      };
-      const s = document.createElement("script");
-      s.src = scriptURL + "?callback=" + cb;
-      document.body.appendChild(s);
-    }
-    loadShoes();
-  </script>
-</body>
-</html>
+      });
+      document.getElementById("addCartBtn").textContent = avail ? "Add to Cart 🛒" : "Add Pre-Order to Cart 🛒";
