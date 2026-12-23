@@ -7,59 +7,162 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #ffffff; color: #111111; padding-bottom: 90px; }
-    .top-bar { background: #111; color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; gap: 8px; }
+
+    .top-bar {
+      background: #111; color: #fff; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50; gap: 8px;
+    }
     .brand { font-size: 17px; font-weight: 900; cursor: pointer; white-space: nowrap; }
     .brand span { color: #ff3333; }
-    .search-fake { flex: 1; max-width: 300px; background: #f0f0f0; color: #666; padding: 8px 14px; border-radius: 20px; font-size: 14px; cursor: pointer; white-space: nowrap; overflow: hidden; }
-    .cart-top-btn { background: #d4ff00; color: #111; border: none; padding: 8px 12px; border-radius: 20px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .search-fake {
+      flex: 1; max-width: 300px; background: #f0f0f0; color: #666;
+      padding: 8px 14px; border-radius: 20px; font-size: 14px;
+      cursor: pointer; white-space: nowrap; overflow: hidden;
+    }
+    .cart-top-btn {
+      background: #d4ff00; color: #111; border: none; padding: 8px 12px;
+      border-radius: 20px; font-weight: 800; font-size: 13px; cursor: pointer;
+      white-space: nowrap;
+    }
+
     .container { max-width: 1000px; margin: auto; padding: 0 16px; }
-    .hero { background: #111; color: #fff; border-radius: 16px; margin: 20px 0; padding: 24px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+    .hero {
+      background: #111; color: #fff; border-radius: 16px; margin: 20px 0;
+      padding: 24px 20px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
     .hero-text h2 { font-size: 26px; font-weight: 900; margin-bottom: 8px; }
     .hero-text h2 span { color: #d4ff00; }
     .hero-text p { color: #ccc; font-size: 13px; margin-bottom: 14px; }
-    .hero-btn { display: inline-block; background: #d4ff00; color: #111; font-weight: 800; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; }
+    .hero-btn {
+      display: inline-block; background: #d4ff00; color: #111; font-weight: 800;
+      text-decoration: none; padding: 10px 18px; border-radius: 8px; font-size: 14px;
+    }
     .hero-img { width: 170px; height: 120px; object-fit: cover; border-radius: 12px; background: #fff; }
-    .filter-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 16px 0; border-bottom: 1px solid #eee; padding-bottom: 12px; }
+
+    .filter-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin: 16px 0;
+      border-bottom: 1px solid #eee; padding-bottom: 12px;
+    }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab { padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd; background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .tab {
+      padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd;
+      background: #fff; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
     .tab.active { background: #111; color: #fff; border-color: #111; }
-    .loc-btn { background: #ffebee; color: #b30000; text-decoration: none; padding: 7px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; border: 1px solid #ffcdd2; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-top: 10px; }
-    .card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #eee; display: flex; flex-direction: column; }
+    .loc-btn {
+      background: #ffebee; color: #b30000; text-decoration: none;
+      padding: 7px 12px; border-radius: 20px; font-size: 13px;
+      font-weight: 700; border: 1px solid #ffcdd2;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px; margin-top: 10px;
+    }
+    .card {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      border: 1px solid #eee; display: flex; flex-direction: column;
+    }
     .card.sold-out { opacity: 0.65; }
-    .img-box { height: 180px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; }
+    .img-box {
+      height: 180px; background: #fff; display: flex;
+      align-items: center; justify-content: center; font-size: 40px; cursor: pointer;
+    }
     .img-box img { width: 100%; height: 100%; object-fit: cover; }
     .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
     .name { font-weight: 800; font-size: 15px; margin-bottom: 4px; }
-    .brand-tag { display: inline-block; background: #eee; color: #333; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; }
+    .brand-tag {
+      display: inline-block; background: #eee; color: #333; font-size: 11px;
+      font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px;
+    }
     .meta { font-size: 12px; color: #777; margin-bottom: 8px; }
     .price { font-weight: 900; font-size: 16px; color: #b30000; margin-bottom: 10px; }
     .actions { display: flex; align-items: center; gap: 6px; margin-top: auto; }
-    .btn { flex: 1; text-align: center; background: #111; color: #fff; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 13px; border: none; cursor: pointer; text-decoration: none; }
-    .like-btn { background: #f5f5f5; border: 1px solid #ddd; color: #111; padding: 7px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn {
+      flex: 1; text-align: center; background: #111; color: #fff;
+      padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 13px;
+      border: none; cursor: pointer; text-decoration: none;
+    }
+    .like-btn {
+      background: #f5f5f5; border: 1px solid #ddd; color: #111;
+      padding: 7px 10px; border-radius: 8px; font-size: 13px;
+      font-weight: 700; cursor: pointer;
+    }
+    .like-btn.liked { background: #ffe5e5; border-color: #ff9999; color: #b30000; }
     .loading { text-align: center; color: #777; padding: 40px; }
-    #searchPage { display: none; background: #fff; position: fixed; inset: 0; z-index: 120; overflow-y: auto; padding: 16px; }
+
+    #searchPage {
+      display: none; background: #fff; position: fixed; inset: 0;
+      z-index: 120; overflow-y: auto; padding: 16px;
+    }
     .search-header { display: flex; gap: 8px; margin-bottom: 14px; }
-    .search-header input { flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid #ccc; font-size: 16px; background: #f9f9f9; }
-    .search-header button { padding: 0 16px; border-radius: 12px; border: none; background: #111; color: #fff; font-weight: 800; cursor: pointer; font-size: 16px; }
-    .back-search { background: #f0f0f0; color: #111; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; margin-bottom: 12px; cursor: pointer; }
+    .search-header input {
+      flex: 1; padding: 12px 16px; border-radius: 12px;
+      border: 1px solid #ccc; font-size: 16px; background: #f9f9f9;
+    }
+    .search-header button {
+      padding: 0 16px; border-radius: 12px; border: none;
+      background: #111; color: #fff; font-weight: 800; cursor: pointer; font-size: 16px;
+    }
+    .back-search {
+      background: #f0f0f0; color: #111; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 700; margin-bottom: 12px; cursor: pointer;
+    }
     .search-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    #detailPage, #cartPage { display: none; background: #fff; position: fixed; inset: 0; z-index: 130; overflow-y: auto; padding: 20px; }
+
+    #detailPage, #cartPage {
+      display: none; background: #fff; position: fixed; inset: 0;
+      z-index: 130; overflow-y: auto; padding: 20px;
+    }
     .detail-box { max-width: 600px; margin: auto; }
-    .back-btn { background: #111; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; margin-bottom: 16px; cursor: pointer; }
-    .detail-img { width: 100%; max-height: 350px; object-fit: cover; border-radius: 14px; cursor: zoom-in; background: #fff; }
+    .back-btn {
+      background: #111; color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 700; margin-bottom: 16px; cursor: pointer;
+    }
+    .detail-img {
+      width: 100%; max-height: 350px; object-fit: cover;
+      border-radius: 14px; cursor: zoom-in; background: #fff;
+    }
     .detail-name { font-size: 24px; font-weight: 900; margin: 14px 0 6px; }
     .detail-price { font-size: 22px; font-weight: 900; color: #b30000; margin-bottom: 12px; }
-    .detail-info { color: #444; font-size: 15px; margin-bottom: 16px; background: #f9f9f9; padding: 12px; border-radius: 10px; }
+    .detail-info {
+      color: #444; font-size: 15px; margin-bottom: 16px;
+      background: #f9f9f9; padding: 12px; border-radius: 10px;
+    }
     label { display: block; margin: 12px 0 6px; font-weight: 700; font-size: 14px; }
     select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ccc; font-size: 15px; }
     .qty-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
-    .qty-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid #ccc; background: #f5f5f5; font-size: 20px; font-weight: 800; cursor: pointer; }
-    .add-cart-btn { display: block; width: 100%; background: #b30000; color: #fff; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 16px; border: none; cursor: pointer; margin-top: 16px; }
-    .floating-cart { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 12px 22px; border-radius: 30px; display: flex; gap: 14px; cursor: pointer; z-index: 60; font-weight: 800; border: 2px solid #d4ff00; white-space: nowrap; }
-    .cart-item { display: flex; gap: 12px; background: #f9f9f9; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-    .remove-btn { background: #ffe5e5; color: #b30000; border: 1px solid #ffcccc; padding: 6px 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .zoom-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 200; align-items: center; justify-content: center; }
+    .qty-btn {
+      width: 38px; height: 38px; border-radius: 8px; border: 1px solid #ccc;
+      background: #f5f5f5; font-size: 20px; font-weight: 800; cursor: pointer;
+    }
+    .add-cart-btn {
+      display: block; width: 100%; background: #b30000; color: #fff;
+      padding: 14px; border-radius: 10px; font-weight: 800; font-size: 16px;
+      border: none; cursor: pointer; margin-top: 16px;
+    }
+    .floating-cart {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #111; color: #fff; padding: 12px 22px; border-radius: 30px;
+      display: flex; gap: 14px; cursor: pointer; z-index: 60;
+      font-weight: 800; border: 2px solid #d4ff00; white-space: nowrap;
+    }
+    .cart-item {
+      display: flex; gap: 12px; background: #f9f9f9;
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
+    }
+    .remove-btn {
+      background: #ffe5e5; color: #b30000; border: 1px solid #ffcccc;
+      padding: 6px 10px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .zoom-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+      z-index: 200; align-items: center; justify-content: center;
+    }
     .zoom-overlay img { max-width: 100%; max-height: 95vh; }
   </style>
 </head>
@@ -78,7 +181,7 @@
         <p>100% Original Kicks · Fast WhatsApp Order · Dar es Salaam</p>
         <a href="#shoeGrid" class="hero-btn">SHOP NOW</a>
       </div>
-      <img id="heroImg" class="hero-img" src="https://i.ibb.co/N6sdxc4L/deepseek-20261223-6dd60e.png" alt="Featured Shoe" />
+      <img id="heroImg" class="hero-img" src="https://i.ibb.co/21Chf1B4/Screenshot-20261223-190056.png" alt="Featured Shoe" />
     </div>
 
     <div class="filter-bar">
@@ -105,6 +208,7 @@
       <input type="text" id="searchInput" placeholder="Search brand, name, color, size..." oninput="filterSearch()" onkeydown="if(event.key==='Enter'){filterSearch();}" />
       <button onclick="filterSearch()">🔍</button>
     </div>
+
     <div class="search-filters">
       <div class="tabs" id="searchCategoryTabs">
         <button class="tab active" onclick="setSearchCategory('all', this)">All</button>
@@ -113,6 +217,7 @@
       </div>
       <div class="tabs" id="searchBrandTabs"></div>
     </div>
+
     <div class="grid" id="searchResults"></div>
   </div>
 
@@ -351,17 +456,4 @@
           colorSel.appendChild(o);
         }
       });
-      document.getElementById("addCartBtn").textContent = avail ? "Add to Cart 🛒" : "Add Pre-Order to Cart 🛒";
-      document.getElementById("detailPage").style.display = "block";
-    }
-    function closeDetail() { document.getElementById("detailPage").style.display = "none"; }
-
-    function changeQty(d) {
-      currentQty = Math.max(1, currentQty + d);
-      document.getElementById("qtyVal").textContent = currentQty;
-    }
-
-    function addCurrentToCart() {
-      const shoe = allShoes[currentShoeIndex];
-      const size = document.getElementById("sizeSelect").value;
-      const color = document.getElementById("colorSelect").value;
+      document.getElementById("addCartB
